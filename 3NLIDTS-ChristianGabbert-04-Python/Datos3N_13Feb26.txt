@@ -1,0 +1,7 @@
+Nombre : Papa
+Apellidos : Papa
+Edad : 51
+Telefono : 9614581236
+Estatura : 1.12
+Genero : Masculino
+

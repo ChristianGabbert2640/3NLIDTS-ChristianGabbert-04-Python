@@ -1,5 +1,24 @@
 import tkinter as tk
 from tkinter import messagebox
+import re
+
+def EnteroValido(valor):
+    try:
+        int(valor)
+        return True
+    except ValueError:
+        messagebox.showerror("Error Edad","Valor de edad equivocado")
+        return False
+def DecimalValido(valor):
+    try:
+        float(valor)
+        return True
+    except ValueError:
+        return False
+def TelefonoValido(valor):
+    return valor.isdigit() and len(valor)==10
+def TextoValido(valor):
+    return bool(re.match("^[a-zA-Z\\s]+$", valor))
 
 def borrar():
     tbNombre.delete(0, tk.END)
@@ -24,12 +43,11 @@ def guardar():
     elif rbSeleccionGenero.get() == 3:
         genero = "No Definido"
 
-    datos = "Nombre : " + nombres + "\n" + "Apellidos : " + apellidos + "\n" + "Edad : " + edad + "\n" + "Telefono : " + tel + "\n" + "Estatura : " + estatura + "\n" + "Genero : " + genero
-
-    with open("Datos3N_13Feb26.txt", "a") as archivo:
-        archivo.write(datos + "\n\n")
-
-    messagebox.showinfo("Informacion", "Datos guardados correctamente \n" + datos)
+    if(EnteroValido(edad) and DecimalValido(estatura)and TelefonoValido(tel)and TextoValido(nombres) and TextoValido(apellidos)):
+        datos = "Nombre : " + nombres + "\n" + "Apellidos : " + apellidos + "\n" + "Edad : " + edad + "\n" + "Telefono : " + tel + "\n" + "Estatura : " + estatura + "\n" + "Genero : " + genero
+        with open("Datos3N_13Feb26.txt", "a") as archivo:
+            archivo.write(datos + "\n\n")
+        messagebox.showinfo("Informacion", "Datos guardados correctamente \n" + datos)
 
 ventana = tk.Tk()
 ventana.configure(bg="pink")

@@ -12,3 +12,31 @@ Telefono : 9614531531
 Estatura : 1.91
 Genero : Masculino
 
+Nombre : Pepe
+Apellidos : Aguilar
+Edad : 84
+Telefono : 9612341981
+Estatura : 1.54
+Genero : Masculino
+
+Nombre : Jose
+Apellidos : Lusiano
+Edad : 71
+Telefono : 9615341782
+Estatura : 1.62
+Genero : Masculino
+
+Nombre : Leonardo
+Apellidos : Vicente
+Edad : 71
+Telefono : 1234567890
+Estatura : 1.69
+Genero : Masculino
+
+Nombre : Leonardo
+Apellidos : Vicente
+Edad : 62
+Telefono : 1937462384
+Estatura : 1.68
+Genero : Hombre
+

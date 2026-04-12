@@ -1,6 +1,31 @@
 import tkinter as tk
 from tkinter import messagebox
 import re
+import mysql.connector # Para conectar con MySQL
+
+def insertarRegistro(nombres, apellidos, edad, estatura, telefono,genero):
+    try:
+        # Conectar con la base de datos
+        conexion = mysql.connector.connect(
+            host="localhost",
+            user="root", # Camabiar con tu usuario de MySQL si sepersonaliza
+            password="", # Reemplaza con tu contraseña de MySQL si sepersonaliza
+            database="programacion_avanzada" # Reemplaza con el de tu base de datos
+        )
+        cursor = conexion.cursor()
+        # Crear el query SQL para insertar el registro
+        query = "INSERT INTO registros (nombres, apellido, edad, estatura, telefono, genero) VALUES (%s, %s, %s, %s, %s, %s)"
+        valores = (nombres, apellidos, edad, estatura, telefono,genero)
+        # Ejecutar el query
+        cursor.execute(query, valores)
+        # Guardar los cambios en la base de datos
+        conexion.commit()
+        # Cerrar la conexión
+        cursor.close()
+        conexion.close()
+        messagebox.showinfo("Informacion", "Datos guardados en la base de datos con e<xito.")
+    except mysql.connector.Error as err:
+        messagebox.showerror("Error", f"Error al insertar los datos: {err}")
 
 def EnteroValido(valor):
     try:
@@ -37,15 +62,16 @@ def guardar():
     genero = ""
 
     if rbSeleccionGenero.get() == 1:
-        genero = "Masculino"
+        genero = "Hombre"
     elif rbSeleccionGenero.get() == 2:
-        genero = "Femenino"
+        genero = "Mujer"
     elif rbSeleccionGenero.get() == 3:
         genero = "No Definido"
 
     if(EnteroValido(edad) and DecimalValido(estatura)and TelefonoValido(tel)and TextoValido(nombres) and TextoValido(apellidos)):
         datos = "Nombre : " + nombres + "\n" + "Apellidos : " + apellidos + "\n" + "Edad : " + edad + "\n" + "Telefono : " + tel + "\n" + "Estatura : " + estatura + "\n" + "Genero : " + genero
         with open("Datos3N_13Feb26.txt", "a") as archivo:
+            insertarRegistro(nombres, apellidos, edad, estatura, tel, genero) #Guardar en SQL
             archivo.write(datos + "\n\n")
         messagebox.showinfo("Informacion", "Datos guardados correctamente \n" + datos)
 
